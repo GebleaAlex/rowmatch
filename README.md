@@ -98,7 +98,9 @@ Three choices in steps 3 and 4 matter more than the rest:
 
 * **The model describes every pair of rows, not just the compared ones.** How often a field
   agrees by chance is measured on the whole table, and pairs that blocking left out count as
-  non-matches. That anchors the estimate: a table without duplicates stays unmerged.
+  non-matches. That anchors the estimate: a table without duplicates stays unmerged. What a
+  match looks like is learned from selective blocks only, so a rule that proposes everyone
+  called William cannot drown the rest.
 * **A value that many rows share is not evidence like a rare one.** Two rows that both say
   `Unknown`, or carry the placeholder tax id `0000000000`, agree by chance. Equal values shared
   by more than twenty rows are a comparison level of their own, so they neither pass for an
@@ -124,7 +126,7 @@ and rowmatch is the fastest.
 
 | tool | time | precision | recall | F1 |
 |---|---:|---:|---:|---:|
-| **rowmatch** | 0.43 s | 1.000 | 1.000 | 1.000 |
+| **rowmatch** | 0.45 s | 1.000 | 1.000 | 1.000 |
 | Splink | 2.27 s | 1.000 | 1.000 | 1.000 |
 | dedupe, trained on the true pairs | over an hour, training included | 0.999 | 1.000 | 1.000 |
 
@@ -138,27 +140,31 @@ identifier, many missing values): the hard one, and the one to read carefully.
 |---|---|---|---:|---:|---:|
 | **rowmatch** | its own blocking | cohesion | 0.980 | 0.888 | 0.932 |
 | rowmatch | its own blocking | any chain of matches | 0.314 | 0.926 | 0.469 |
-| rowmatch | Splink's blocking rules | cohesion | 0.845 | 0.890 | 0.867 |
-| rowmatch | Splink's blocking rules | any chain of matches | 0.056 | 0.931 | 0.105 |
+| rowmatch | Splink's blocking rules | cohesion | 0.979 | 0.885 | 0.930 |
+| rowmatch | Splink's blocking rules | any chain of matches | 0.176 | 0.925 | 0.296 |
 | Splink, same comparisons | Splink's blocking rules | any chain of matches | 0.398 | 0.850 | 0.542 |
 | Splink, same comparisons | Splink's blocking rules | rowmatch's cohesion rule | 0.983 | 0.798 | 0.881 |
 | Splink, as in its tutorial | its tutorial's rules | any chain of matches | 0.893 | 0.766 | 0.824 |
 
 What this shows, and what it does not:
 
-* **rowmatch's default, the first row, is the best result in the table**, in 2.2 s.
-* **Most of that comes from the clustering rule, not from better matching.** Different people
-  from the same place share a birthplace and almost the same postcode, and a few thousand such
-  wrong matches chain clusters of hundreds of rows. Asking two groups to hold together before
-  joining them removes the chains, for Splink's matches as well: 0.542 becomes 0.881.
-* **Like for like, Splink's matches are cleaner.** On the same pairs, with the same comparisons
-  and the same clustering, Splink is ahead: 0.542 against 0.105 without the cohesion rule, 0.881
-  against 0.867 with it. rowmatch's estimates suffer when exact-key blocking floods it with every
-  pair of people who share a first name; with its own blocking it does not see those pairs.
-* **The threshold matters as much.** At 0.99 instead of 0.9, Splink with plain chains of matches
-  reaches 0.854 and rowmatch's default 0.904. One threshold is not a full comparison.
-* **The cohesion default (0.3) was chosen with this dataset in view.** Values from 0.2 to 0.5
-  give similar results, but it was not chosen blind.
+* **rowmatch's default, the first row, is the best result in the table**, in 2.2 s. Given
+  Splink's blocking rules instead of its own, it scores the same (0.930).
+* **The clustering rule is what makes the difference.** Different people from the same place
+  share a birthplace and almost the same postcode, and a few thousand such wrong matches chain
+  clusters of hundreds of rows. Asking two groups to hold together before joining them removes
+  the chains, for Splink's matches as well: 0.542 becomes 0.881.
+* **Pair for pair, Splink is the more careful matcher.** On the same pairs and comparisons it
+  matches 201,139 pairs and gets 3,207 wrong; rowmatch matches 234,338 and gets 6,292 wrong. It
+  finds more of the true pairs and makes twice the mistakes. Clustered by plain chains at a
+  threshold of 0.9, where every mistake is multiplied, that puts Splink ahead: 0.542 against
+  0.296.
+* **Everywhere else in this comparison rowmatch is ahead**: with the cohesion rule on both
+  sides (0.930 against 0.881), and at a threshold of 0.99 with either clustering (0.882 against
+  0.854 with plain chains, 0.899 against 0.815 with the rule).
+* **Two defaults were settled with this dataset in view**: the cohesion of 0.3 (values from 0.2
+  to 0.5 give the same result within 0.002) and the line between common and rare values. And it
+  is one dataset. [`benchmarks/`](benchmarks) has what else limits the conclusion.
 
 ### Synthetic company lists
 
@@ -235,14 +241,14 @@ keys = [{ column = "tax_id" }]
 | blocking | `keys` (columns that must agree, optionally only a `prefix`), `tokens` (a shared word), `minhash` (similar spelling) |
 | `threshold` | probability at or above which two rows match; default `0.9` |
 | `cohesion` | share of the pairs between two groups that must match for them to become one cluster; default `0.3`, and `0` joins on a single match |
-| `max_block_size` | blocks with more rows than this are skipped; default `500` |
+| `max_block_size` | blocks with more rows than this are skipped; default `500`. Raised above 500, the larger blocks are compared but the model does not learn from them |
 | `seed` | makes runs reproducible; the same input and seed always give the same clusters |
 
 Without a `blocking` section, rules are derived from the fields. A field is used when a value is
 shared by at most 20 rows on average: fuzzy fields then get MinHash and `exact` fields a key. A
 category such as a city is left out, because it would propose every pair of rows in the same city.
-On synthetic data, rule sets that cover the same duplicates give the same result; on
-`historical_50k` the result moves with the rules, as the table above shows.
+Rule sets that cover the same duplicates give nearly the same result: identical on the synthetic
+data, and 0.932 against 0.930 on `historical_50k` with two entirely different sets.
 
 **Cohesion in practice.** With the default, a row joins a group of ten when it matches at least
 three of them, and a chain A-B-C where A and C do not match still forms one cluster, since one
@@ -289,7 +295,7 @@ name it differently). Files must be UTF-8.
 
 1. Finer term frequencies and date comparisons, the two things a tuned Splink has and rowmatch
    lacks.
-2. A model that holds up when blocking is loose, the weakness the benchmark shows.
+2. Fewer wrong matches pair for pair, where the benchmark shows Splink ahead.
 3. Benchmarks on company, product and bibliographic data, and a sweep of the threshold instead of
    one value.
 4. Wheels on PyPI for Linux, macOS and Windows.

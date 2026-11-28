@@ -37,6 +37,9 @@ pub struct KeyPart<'a> {
 pub struct Candidates {
     /// Sorted, without repeats. Each pair is packed with [`pack`]; the lower row index is first.
     pub pairs: Vec<u64>,
+    /// The pairs proposed by at least one block of no more than [`LEARN_BLOCK_SIZE`] rows, in
+    /// the same form. `None` when that is all of them.
+    pub selective: Option<Vec<u64>>,
     /// Blocks dropped for holding more rows than the limit.
     pub oversized_blocks: usize,
 }
@@ -52,16 +55,48 @@ pub fn unpack(pair: u64) -> (u32, u32) {
     ((pair >> 32) as u32, pair as u32)
 }
 
+/// A block larger than this is not something to learn from. A key shared by that many rows says
+/// little about identity, and its pairs are so many that they would decide what the model takes
+/// a match to look like. When `max_block_size` allows such blocks they are still compared and
+/// scored; they just do not shape the model.
+pub const LEARN_BLOCK_SIZE: usize = 500;
+
+/// Collects packed pairs and keeps them free of repeats along the way. Rows that look alike are
+/// proposed again and again, by several rules and by most MinHash bands, so the repeats are
+/// removed whenever the list has doubled; memory stays within about twice the distinct pairs.
+#[derive(Default)]
+struct PairSet {
+    pairs: Vec<u64>,
+    distinct: usize,
+}
+
+impl PairSet {
+    fn add_block(&mut self, members: &[u32]) {
+        for (i, &a) in members.iter().enumerate() {
+            for &b in &members[i + 1..] {
+                self.pairs.push(pack(a, b));
+            }
+        }
+        if self.pairs.len() >= COMPACT_AFTER.max(2 * self.distinct) {
+            compact(&mut self.pairs, self.distinct);
+            self.distinct = self.pairs.len();
+        }
+    }
+
+    fn finish(mut self) -> Vec<u64> {
+        compact(&mut self.pairs, self.distinct);
+        self.pairs.shrink_to_fit();
+        self.pairs
+    }
+}
+
 /// Applies every rule and returns the union of the pairs they propose.
 ///
 /// A block with more than `max_block_size` rows is skipped: a key shared by that many rows says
 /// little about identity, and comparing all its pairs would cost the most for the least gain.
 pub fn candidate_pairs(rules: &[Rule<'_>], max_block_size: usize) -> Candidates {
-    let mut pairs: Vec<u64> = Vec::new();
-    // How many pairs were left after the last clean-up. Rows that look alike are proposed again
-    // and again, by several rules and by most MinHash bands, so the repeats are removed along
-    // the way instead of once at the end; memory stays within about twice the distinct pairs.
-    let mut distinct = 0;
+    let mut selective = PairSet::default();
+    let mut loose = PairSet::default();
     let mut oversized_blocks = 0;
     for rule in rules {
         let blocks = match rule {
@@ -79,23 +114,32 @@ pub fn candidate_pairs(rules: &[Rule<'_>], max_block_size: usize) -> Candidates 
             }
             if members.len() > max_block_size {
                 oversized_blocks += 1;
-                continue;
-            }
-            for (i, &a) in members.iter().enumerate() {
-                for &b in &members[i + 1..] {
-                    pairs.push(pack(a, b));
-                }
-            }
-            if pairs.len() >= COMPACT_AFTER.max(2 * distinct) {
-                compact(&mut pairs, distinct);
-                distinct = pairs.len();
+            } else if members.len() > LEARN_BLOCK_SIZE {
+                loose.add_block(members);
+            } else {
+                selective.add_block(members);
             }
         }
     }
-    compact(&mut pairs, distinct);
+    let selective = selective.finish();
+    let loose = loose.finish();
+    if loose.is_empty() {
+        return Candidates {
+            pairs: selective,
+            selective: None,
+            oversized_blocks,
+        };
+    }
+    let mut pairs = Vec::with_capacity(selective.len() + loose.len());
+    pairs.extend_from_slice(&selective);
+    pairs.extend_from_slice(&loose);
+    // Two sorted runs: the stable sort merges them in one pass.
+    pairs.sort();
+    pairs.dedup();
     pairs.shrink_to_fit();
     Candidates {
         pairs,
+        selective: Some(selective),
         oversized_blocks,
     }
 }
@@ -362,6 +406,27 @@ mod tests {
             let share = found as f64 / trials as f64;
             assert!(share > at_least, "length {length}: {share}");
         }
+    }
+
+    #[test]
+    fn large_blocks_are_compared_but_marked_as_not_to_learn_from() {
+        let mut city = vec!["big".to_string(); LEARN_BLOCK_SIZE + 1];
+        city.extend(["small".to_string(), "small".to_string()]);
+        let rule = || {
+            Rule::Keys(vec![KeyPart {
+                values: &city,
+                prefix: None,
+            }])
+        };
+        let n = LEARN_BLOCK_SIZE + 1;
+        let capped = candidate_pairs(&[rule()], LEARN_BLOCK_SIZE);
+        assert_eq!((capped.pairs.len(), capped.oversized_blocks), (1, 1));
+        assert_eq!(capped.selective, None);
+
+        let open = candidate_pairs(&[rule()], 10 * LEARN_BLOCK_SIZE);
+        assert_eq!(open.pairs.len(), n * (n - 1) / 2 + 1);
+        assert_eq!(open.selective, Some(vec![pack(n as u32, n as u32 + 1)]));
+        assert!(open.pairs.windows(2).all(|w| w[0] < w[1]));
     }
 
     #[test]

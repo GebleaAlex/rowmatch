@@ -15,7 +15,7 @@
       "dataset": "febrl1",
       "rows": 1000,
       "tool": "rowmatch",
-      "seconds": 0.03608130000066012,
+      "seconds": 0.035810899978969246,
       "precision": 1.0,
       "recall": 0.998,
       "f1": 0.998998998998999
@@ -24,7 +24,7 @@
       "dataset": "febrl1",
       "rows": 1000,
       "tool": "rowmatch (transitive clusters)",
-      "seconds": 0.03348899999400601,
+      "seconds": 0.03553749999264255,
       "precision": 1.0,
       "recall": 0.998,
       "f1": 0.998998998998999
@@ -33,7 +33,7 @@
       "dataset": "febrl1",
       "rows": 1000,
       "tool": "rowmatch (key blocking)",
-      "seconds": 0.028190900047775358,
+      "seconds": 0.024374399974476546,
       "precision": 1.0,
       "recall": 0.998,
       "f1": 0.998998998998999
@@ -42,7 +42,7 @@
       "dataset": "febrl1",
       "rows": 1000,
       "tool": "rowmatch (key blocking + transitive clusters)",
-      "seconds": 0.02931199996965006,
+      "seconds": 0.02450719999615103,
       "precision": 1.0,
       "recall": 0.998,
       "f1": 0.998998998998999
@@ -78,7 +78,7 @@
       "dataset": "febrl2",
       "rows": 5000,
       "tool": "rowmatch",
-      "seconds": 0.1584082000190392,
+      "seconds": 0.16268940002191812,
       "precision": 1.0,
       "recall": 0.9984488107549121,
       "f1": 0.9992238033635188
@@ -87,7 +87,7 @@
       "dataset": "febrl2",
       "rows": 5000,
       "tool": "rowmatch (transitive clusters)",
-      "seconds": 0.1555734000285156,
+      "seconds": 0.16129940003156662,
       "precision": 1.0,
       "recall": 0.9984488107549121,
       "f1": 0.9992238033635188
@@ -96,7 +96,7 @@
       "dataset": "febrl2",
       "rows": 5000,
       "tool": "rowmatch (key blocking)",
-      "seconds": 0.04548839997733012,
+      "seconds": 0.0442551999585703,
       "precision": 1.0,
       "recall": 0.9984488107549121,
       "f1": 0.9992238033635188
@@ -105,7 +105,7 @@
       "dataset": "febrl2",
       "rows": 5000,
       "tool": "rowmatch (key blocking + transitive clusters)",
-      "seconds": 0.043955500004813075,
+      "seconds": 0.04148519999580458,
       "precision": 1.0,
       "recall": 0.9984488107549121,
       "f1": 0.9992238033635188
@@ -141,7 +141,7 @@
       "dataset": "febrl3",
       "rows": 5000,
       "tool": "rowmatch",
-      "seconds": 0.1529478000011295,
+      "seconds": 0.15607000002637506,
       "precision": 1.0,
       "recall": 0.9998470480269196,
       "f1": 0.9999235181644359
@@ -150,7 +150,7 @@
       "dataset": "febrl3",
       "rows": 5000,
       "tool": "rowmatch (transitive clusters)",
-      "seconds": 0.15581199998268858,
+      "seconds": 0.15132539998739958,
       "precision": 0.9992357077346378,
       "recall": 0.9998470480269196,
       "f1": 0.9995412844036697
@@ -159,7 +159,7 @@
       "dataset": "febrl3",
       "rows": 5000,
       "tool": "rowmatch (key blocking)",
-      "seconds": 0.04316199995810166,
+      "seconds": 0.039990700024645776,
       "precision": 1.0,
       "recall": 0.9998470480269196,
       "f1": 0.9999235181644359
@@ -168,7 +168,7 @@
       "dataset": "febrl3",
       "rows": 5000,
       "tool": "rowmatch (key blocking + transitive clusters)",
-      "seconds": 0.044019100023433566,
+      "seconds": 0.03948650002712384,
       "precision": 0.9992357077346378,
       "recall": 0.9998470480269196,
       "f1": 0.9995412844036697
@@ -204,7 +204,7 @@
       "dataset": "febrl4",
       "rows": 10000,
       "tool": "rowmatch",
-      "seconds": 0.4328516999958083,
+      "seconds": 0.44757859996752813,
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0
@@ -213,7 +213,7 @@
       "dataset": "febrl4",
       "rows": 10000,
       "tool": "rowmatch (transitive clusters)",
-      "seconds": 0.4241862000199035,
+      "seconds": 0.4231895999982953,
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0
@@ -222,7 +222,7 @@
       "dataset": "febrl4",
       "rows": 10000,
       "tool": "rowmatch (key blocking)",
-      "seconds": 0.07715550001012161,
+      "seconds": 0.07395150000229478,
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0
@@ -231,7 +231,7 @@
       "dataset": "febrl4",
       "rows": 10000,
       "tool": "rowmatch (key blocking + transitive clusters)",
-      "seconds": 0.07577729999320582,
+      "seconds": 0.07337580004241318,
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0
@@ -267,7 +267,7 @@
       "dataset": "historical_50k",
       "rows": 50578,
       "tool": "rowmatch",
-      "seconds": 2.1525207000086084,
+      "seconds": 2.1975151999504305,
       "precision": 0.9804803768003227,
       "recall": 0.8875743927674932,
       "f1": 0.9317170879955794
@@ -276,7 +276,7 @@
       "dataset": "historical_50k",
       "rows": 50578,
       "tool": "rowmatch (transitive clusters)",
-      "seconds": 2.0926602000254206,
+      "seconds": 2.1928229000186548,
       "precision": 0.31422380156542534,
       "recall": 0.9259740558821691,
       "f1": 0.4692204332445328
@@ -285,19 +285,19 @@
       "dataset": "historical_50k",
       "rows": 50578,
       "tool": "rowmatch (key blocking)",
-      "seconds": 1.1403362000128254,
-      "precision": 0.8449884287092936,
-      "recall": 0.8901010326982738,
-      "f1": 0.8669582632380037
+      "seconds": 1.2532931999885477,
+      "precision": 0.9794334455079178,
+      "recall": 0.8847352127411082,
+      "f1": 0.9296790330024389
     },
     {
       "dataset": "historical_50k",
       "rows": 50578,
       "tool": "rowmatch (key blocking + transitive clusters)",
-      "seconds": 1.1150788000086322,
-      "precision": 0.055680058723010545,
-      "recall": 0.9313332960478482,
-      "f1": 0.10507799588320263
+      "seconds": 1.2272449000156485,
+      "precision": 0.1759302360502132,
+      "recall": 0.925085784031504,
+      "f1": 0.2956370432090166
     },
     {
       "dataset": "historical_50k",

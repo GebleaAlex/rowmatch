@@ -15,7 +15,7 @@
       "dataset": "historical_50k",
       "rows": 50578,
       "tool": "rowmatch",
-      "seconds": 2.261739600042347,
+      "seconds": 2.142408899962902,
       "precision": 0.9924988002800658,
       "recall": 0.8301032040294644,
       "f1": 0.9040662000369052
@@ -24,7 +24,7 @@
       "dataset": "historical_50k",
       "rows": 50578,
       "tool": "rowmatch (transitive clusters)",
-      "seconds": 2.114841200003866,
+      "seconds": 2.168935900030192,
       "precision": 0.8966798935154955,
       "recall": 0.8809682821151398,
       "f1": 0.8887546548599725
@@ -33,19 +33,19 @@
       "dataset": "historical_50k",
       "rows": 50578,
       "tool": "rowmatch (key blocking)",
-      "seconds": 1.1218790999846533,
-      "precision": 0.9806922742136136,
-      "recall": 0.8376864137175493,
-      "f1": 0.9035660169127641
+      "seconds": 1.2369350000517443,
+      "precision": 0.9930096346162257,
+      "recall": 0.8215889538460526,
+      "f1": 0.8992024484652085
     },
     {
       "dataset": "historical_50k",
       "rows": 50578,
       "tool": "rowmatch (key blocking + transitive clusters)",
-      "seconds": 1.1442442000261508,
-      "precision": 0.4294312052611248,
-      "recall": 0.8887357259648442,
-      "f1": 0.5790630077553943
+      "seconds": 1.2135587999946438,
+      "precision": 0.8906800838574424,
+      "recall": 0.8735791762759039,
+      "f1": 0.8820467507963979
     },
     {
       "dataset": "historical_50k",

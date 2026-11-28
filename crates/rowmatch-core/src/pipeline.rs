@@ -287,9 +287,24 @@ impl Deduper {
             })
             .collect();
 
+        // The model learns from the pairs that selective blocks proposed; see
+        // `blocking::LEARN_BLOCK_SIZE`. Every candidate is scored all the same.
         let mut counts: FxHashMap<u64, u64> = FxHashMap::default();
-        for &pattern in &patterns {
-            *counts.entry(pattern).or_default() += 1;
+        match &candidates.selective {
+            None => {
+                for &pattern in &patterns {
+                    *counts.entry(pattern).or_default() += 1;
+                }
+            }
+            Some(selective) => {
+                // Both lists are sorted, so one walk finds the selective pairs among all.
+                let mut wanted = selective.iter().copied().peekable();
+                for (&pair, &pattern) in candidates.pairs.iter().zip(&patterns) {
+                    if wanted.next_if_eq(&pair).is_some() {
+                        *counts.entry(pattern).or_default() += 1;
+                    }
+                }
+            }
         }
         // Sorted so that floating-point sums in EM run in the same order on every run.
         let mut distinct: Vec<(u64, u64)> = counts.into_iter().collect();
@@ -331,10 +346,13 @@ impl Deduper {
         };
 
         let kept_from = config.keep_pairs_above.min(config.threshold);
-        let probability: FxHashMap<u64, f64> = distinct
-            .iter()
-            .map(|&(p, _)| (p, model.probability(p)))
-            .collect();
+        // Every pattern among the candidates, including those the model did not learn from.
+        let mut probability: FxHashMap<u64, f64> = FxHashMap::default();
+        for &pattern in &patterns {
+            probability
+                .entry(pattern)
+                .or_insert_with(|| model.probability(pattern));
+        }
         let pairs: Vec<ScoredPair> = candidates
             .pairs
             .iter()
