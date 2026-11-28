@@ -1,0 +1,339 @@
+{
+  "versions": {
+    "python": "3.14.6",
+    "machine": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "rowmatch": "0.1.0",
+    "splink": "5.0.0",
+    "duckdb": "2.0.1",
+    "dedupe": "3.0.3",
+    "recordlinkage": "0.16",
+    "pandas": "2.3.3"
+  },
+  "threshold": 0.9,
+  "results": [
+    {
+      "dataset": "febrl1",
+      "rows": 1000,
+      "tool": "rowmatch",
+      "seconds": 0.03608130000066012,
+      "precision": 1.0,
+      "recall": 0.998,
+      "f1": 0.998998998998999
+    },
+    {
+      "dataset": "febrl1",
+      "rows": 1000,
+      "tool": "rowmatch (transitive clusters)",
+      "seconds": 0.03348899999400601,
+      "precision": 1.0,
+      "recall": 0.998,
+      "f1": 0.998998998998999
+    },
+    {
+      "dataset": "febrl1",
+      "rows": 1000,
+      "tool": "rowmatch (key blocking)",
+      "seconds": 0.028190900047775358,
+      "precision": 1.0,
+      "recall": 0.998,
+      "f1": 0.998998998998999
+    },
+    {
+      "dataset": "febrl1",
+      "rows": 1000,
+      "tool": "rowmatch (key blocking + transitive clusters)",
+      "seconds": 0.02931199996965006,
+      "precision": 1.0,
+      "recall": 0.998,
+      "f1": 0.998998998998999
+    },
+    {
+      "dataset": "febrl1",
+      "rows": 1000,
+      "tool": "splink",
+      "seconds": 0.9270163999754004,
+      "precision": 1.0,
+      "recall": 0.998,
+      "f1": 0.998998998998999
+    },
+    {
+      "dataset": "febrl1",
+      "rows": 1000,
+      "tool": "splink (cohesion clusters)",
+      "seconds": 0.9008132999879308,
+      "precision": 1.0,
+      "recall": 0.998,
+      "f1": 0.998998998998999
+    },
+    {
+      "dataset": "febrl1",
+      "rows": 1000,
+      "tool": "dedupe",
+      "seconds": 45.6778049999848,
+      "precision": 1.0,
+      "recall": 0.998,
+      "f1": 0.998998998998999
+    },
+    {
+      "dataset": "febrl2",
+      "rows": 5000,
+      "tool": "rowmatch",
+      "seconds": 0.1584082000190392,
+      "precision": 1.0,
+      "recall": 0.9984488107549121,
+      "f1": 0.9992238033635188
+    },
+    {
+      "dataset": "febrl2",
+      "rows": 5000,
+      "tool": "rowmatch (transitive clusters)",
+      "seconds": 0.1555734000285156,
+      "precision": 1.0,
+      "recall": 0.9984488107549121,
+      "f1": 0.9992238033635188
+    },
+    {
+      "dataset": "febrl2",
+      "rows": 5000,
+      "tool": "rowmatch (key blocking)",
+      "seconds": 0.04548839997733012,
+      "precision": 1.0,
+      "recall": 0.9984488107549121,
+      "f1": 0.9992238033635188
+    },
+    {
+      "dataset": "febrl2",
+      "rows": 5000,
+      "tool": "rowmatch (key blocking + transitive clusters)",
+      "seconds": 0.043955500004813075,
+      "precision": 1.0,
+      "recall": 0.9984488107549121,
+      "f1": 0.9992238033635188
+    },
+    {
+      "dataset": "febrl2",
+      "rows": 5000,
+      "tool": "splink",
+      "seconds": 2.163923699990846,
+      "precision": 1.0,
+      "recall": 0.9984488107549121,
+      "f1": 0.9992238033635188
+    },
+    {
+      "dataset": "febrl2",
+      "rows": 5000,
+      "tool": "splink (cohesion clusters)",
+      "seconds": 2.0848965999903157,
+      "precision": 1.0,
+      "recall": 0.9984488107549121,
+      "f1": 0.9992238033635188
+    },
+    {
+      "dataset": "febrl2",
+      "rows": 5000,
+      "tool": "dedupe",
+      "seconds": 816.6620057999971,
+      "precision": 0.9968928016571724,
+      "recall": 0.9953464322647363,
+      "f1": 0.9961190168175937
+    },
+    {
+      "dataset": "febrl3",
+      "rows": 5000,
+      "tool": "rowmatch",
+      "seconds": 0.1529478000011295,
+      "precision": 1.0,
+      "recall": 0.9998470480269196,
+      "f1": 0.9999235181644359
+    },
+    {
+      "dataset": "febrl3",
+      "rows": 5000,
+      "tool": "rowmatch (transitive clusters)",
+      "seconds": 0.15581199998268858,
+      "precision": 0.9992357077346378,
+      "recall": 0.9998470480269196,
+      "f1": 0.9995412844036697
+    },
+    {
+      "dataset": "febrl3",
+      "rows": 5000,
+      "tool": "rowmatch (key blocking)",
+      "seconds": 0.04316199995810166,
+      "precision": 1.0,
+      "recall": 0.9998470480269196,
+      "f1": 0.9999235181644359
+    },
+    {
+      "dataset": "febrl3",
+      "rows": 5000,
+      "tool": "rowmatch (key blocking + transitive clusters)",
+      "seconds": 0.044019100023433566,
+      "precision": 0.9992357077346378,
+      "recall": 0.9998470480269196,
+      "f1": 0.9995412844036697
+    },
+    {
+      "dataset": "febrl3",
+      "rows": 5000,
+      "tool": "splink",
+      "seconds": 1.4855085000162944,
+      "precision": 1.0,
+      "recall": 0.9998470480269196,
+      "f1": 0.9999235181644359
+    },
+    {
+      "dataset": "febrl3",
+      "rows": 5000,
+      "tool": "splink (cohesion clusters)",
+      "seconds": 1.5339491000049748,
+      "precision": 1.0,
+      "recall": 0.9998470480269196,
+      "f1": 0.9999235181644359
+    },
+    {
+      "dataset": "febrl3",
+      "rows": 5000,
+      "tool": "dedupe",
+      "seconds": 1573.0832880999951,
+      "precision": 0.9974010090200275,
+      "recall": 0.9978586723768736,
+      "f1": 0.9976297882101078
+    },
+    {
+      "dataset": "febrl4",
+      "rows": 10000,
+      "tool": "rowmatch",
+      "seconds": 0.4328516999958083,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "dataset": "febrl4",
+      "rows": 10000,
+      "tool": "rowmatch (transitive clusters)",
+      "seconds": 0.4241862000199035,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "dataset": "febrl4",
+      "rows": 10000,
+      "tool": "rowmatch (key blocking)",
+      "seconds": 0.07715550001012161,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "dataset": "febrl4",
+      "rows": 10000,
+      "tool": "rowmatch (key blocking + transitive clusters)",
+      "seconds": 0.07577729999320582,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "dataset": "febrl4",
+      "rows": 10000,
+      "tool": "splink",
+      "seconds": 2.2680730000138283,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "dataset": "febrl4",
+      "rows": 10000,
+      "tool": "splink (cohesion clusters)",
+      "seconds": 2.175014199980069,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "dataset": "febrl4",
+      "rows": 10000,
+      "tool": "dedupe",
+      "seconds": 4494.129522500007,
+      "precision": 0.9992004797121727,
+      "recall": 0.9998,
+      "f1": 0.9995001499550135
+    },
+    {
+      "dataset": "historical_50k",
+      "rows": 50578,
+      "tool": "rowmatch",
+      "seconds": 2.1525207000086084,
+      "precision": 0.9804803768003227,
+      "recall": 0.8875743927674932,
+      "f1": 0.9317170879955794
+    },
+    {
+      "dataset": "historical_50k",
+      "rows": 50578,
+      "tool": "rowmatch (transitive clusters)",
+      "seconds": 2.0926602000254206,
+      "precision": 0.31422380156542534,
+      "recall": 0.9259740558821691,
+      "f1": 0.4692204332445328
+    },
+    {
+      "dataset": "historical_50k",
+      "rows": 50578,
+      "tool": "rowmatch (key blocking)",
+      "seconds": 1.1403362000128254,
+      "precision": 0.8449884287092936,
+      "recall": 0.8901010326982738,
+      "f1": 0.8669582632380037
+    },
+    {
+      "dataset": "historical_50k",
+      "rows": 50578,
+      "tool": "rowmatch (key blocking + transitive clusters)",
+      "seconds": 1.1150788000086322,
+      "precision": 0.055680058723010545,
+      "recall": 0.9313332960478482,
+      "f1": 0.10507799588320263
+    },
+    {
+      "dataset": "historical_50k",
+      "rows": 50578,
+      "tool": "splink",
+      "seconds": 10.283779899997171,
+      "precision": 0.3981950059673047,
+      "recall": 0.8495925464122042,
+      "f1": 0.5422453661174074
+    },
+    {
+      "dataset": "historical_50k",
+      "rows": 50578,
+      "tool": "splink (cohesion clusters)",
+      "seconds": 10.663971400004812,
+      "precision": 0.9834812613277433,
+      "recall": 0.7979806619928215,
+      "f1": 0.8810730307488331
+    },
+    {
+      "dataset": "historical_50k",
+      "rows": 50578,
+      "tool": "splink (tutorial settings)",
+      "seconds": 4.962699399970006,
+      "precision": 0.892870431103593,
+      "recall": 0.7658021917285441,
+      "f1": 0.8244690647889719
+    },
+    {
+      "dataset": "historical_50k",
+      "rows": 50578,
+      "tool": "splink (tutorial settings + cohesion clusters)",
+      "seconds": 5.083798300009221,
+      "precision": 0.9794401726510121,
+      "recall": 0.7002510190452065,
+      "f1": 0.8166429429210518
+    }
+  ]
+}

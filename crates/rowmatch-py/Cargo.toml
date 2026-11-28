@@ -1,0 +1,19 @@
+[package]
+name = "rowmatch-py"
+description = "Python bindings for rowmatch"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[lib]
+name = "_rowmatch"
+crate-type = ["cdylib"]
+
+[dependencies]
+rowmatch-core.workspace = true
+pyo3 = { workspace = true, features = ["abi3-py39"] }
+serde_json.workspace = true

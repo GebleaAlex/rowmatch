@@ -1,0 +1,87 @@
+{
+  "versions": {
+    "python": "3.14.6",
+    "machine": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "rowmatch": "0.1.0",
+    "splink": "5.0.0",
+    "duckdb": "2.0.1",
+    "dedupe": "3.0.3",
+    "recordlinkage": "0.16",
+    "pandas": "2.3.3"
+  },
+  "threshold": 0.99,
+  "results": [
+    {
+      "dataset": "historical_50k",
+      "rows": 50578,
+      "tool": "rowmatch",
+      "seconds": 2.261739600042347,
+      "precision": 0.9924988002800658,
+      "recall": 0.8301032040294644,
+      "f1": 0.9040662000369052
+    },
+    {
+      "dataset": "historical_50k",
+      "rows": 50578,
+      "tool": "rowmatch (transitive clusters)",
+      "seconds": 2.114841200003866,
+      "precision": 0.8966798935154955,
+      "recall": 0.8809682821151398,
+      "f1": 0.8887546548599725
+    },
+    {
+      "dataset": "historical_50k",
+      "rows": 50578,
+      "tool": "rowmatch (key blocking)",
+      "seconds": 1.1218790999846533,
+      "precision": 0.9806922742136136,
+      "recall": 0.8376864137175493,
+      "f1": 0.9035660169127641
+    },
+    {
+      "dataset": "historical_50k",
+      "rows": 50578,
+      "tool": "rowmatch (key blocking + transitive clusters)",
+      "seconds": 1.1442442000261508,
+      "precision": 0.4294312052611248,
+      "recall": 0.8887357259648442,
+      "f1": 0.5790630077553943
+    },
+    {
+      "dataset": "historical_50k",
+      "rows": 50578,
+      "tool": "splink",
+      "seconds": 10.206900599994697,
+      "precision": 0.978954035545618,
+      "recall": 0.7576498300768849,
+      "f1": 0.8542009762466433
+    },
+    {
+      "dataset": "historical_50k",
+      "rows": 50578,
+      "tool": "splink (cohesion clusters)",
+      "seconds": 10.436936200014316,
+      "precision": 0.9971356384623803,
+      "recall": 0.6894535812160113,
+      "f1": 0.815229611187832
+    },
+    {
+      "dataset": "historical_50k",
+      "rows": 50578,
+      "tool": "splink (tutorial settings)",
+      "seconds": 4.871236499981023,
+      "precision": 0.9598676326397211,
+      "recall": 0.6956649043791803,
+      "f1": 0.8066845077891187
+    },
+    {
+      "dataset": "historical_50k",
+      "rows": 50578,
+      "tool": "splink (tutorial settings + cohesion clusters)",
+      "seconds": 5.16008130001137,
+      "precision": 0.9896765456534194,
+      "recall": 0.6251065103746862,
+      "f1": 0.7662369871217115
+    }
+  ]
+}

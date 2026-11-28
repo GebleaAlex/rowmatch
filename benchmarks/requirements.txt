@@ -1,0 +1,10 @@
+# Versions the published results were measured with.
+# samerow itself is built from this repository: maturin develop --release
+splink==5.0.0
+duckdb==2.0.1
+dedupe==3.0.3
+# dedupe 3.0.3 fails with newer releases of these two ('IFBucket' object has no attribute 'byValue').
+BTrees==5.2
+zope.index==7.0
+recordlinkage==0.16
+pandas==2.3.3

@@ -1,0 +1,28 @@
+# Deduplicate a list of companies.
+#
+#   rowmatch synth --entities 10000 --out companies.csv
+#   rowmatch dedupe companies.csv --config examples/companies.toml --truth entity_id --out clusters.csv
+
+# Two rows are the same company when the model is at least this sure.
+threshold = 0.9
+
+[[fields]]
+column = "name"
+compare = "jaro_winkler"
+normalize = "company"      # "SC Alfa Construct SRL" and "ALFA CONSTRUCT S.R.L." become "alfa construct"
+
+[[fields]]
+column = "city"
+compare = "exact"          # after the default text normalization: "Cluj-Napoca" equals "CLUJ NAPOCA"
+
+[[fields]]
+column = "tax_id"
+compare = "exact"
+normalize = "digits"       # "RO 123456" equals "123456"
+
+# Which pairs get compared. Without this section, rules are derived from the fields.
+[[blocking]]
+minhash = "name"           # names with similar spelling
+
+[[blocking]]
+keys = [{ column = "tax_id" }]   # the same tax id, whatever the name looks like

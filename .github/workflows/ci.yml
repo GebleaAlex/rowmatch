@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    name: Rust (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --exclude rowmatch-py --all-targets -- -D warnings
+      - run: cargo test --release
+      # Debug assertions are off in release builds, and the check of the command-line definition
+      # only runs with them on.
+      - run: cargo test -p rowmatch
+      - name: Run the built command
+        shell: bash
+        run: |
+          cargo run --release --quiet -- synth --entities 500 --out companies.csv
+          cargo run --release --quiet -- dedupe companies.csv --config examples/companies.toml --truth entity_id --out clusters.csv
+          cargo run --release --quiet -- explain companies.csv --config examples/companies.toml --rows 0,1
+
+  # The oldest Rust the crates promise to build with.
+  msrv:
+    name: Rust 1.88
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.88.0
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check -p rowmatch-core -p rowmatch
+
+  python:
+    name: Python ${{ matrix.python }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The newest Ubuntu image no longer has a Python 3.9 build.
+          - { os: ubuntu-24.04, python: "3.9" }
+          - { os: windows-latest, python: "3.9" }
+          - { os: macos-latest, python: "3.9" }
+          - { os: ubuntu-latest, python: "3.14" }
+          - { os: windows-latest, python: "3.14" }
+          - { os: macos-latest, python: "3.14" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install "maturin>=1.9.4,<2" pytest pandas ruff==0.17.6
+      - run: ruff check python benchmarks
+      - run: ruff format --check python benchmarks
+      - run: cargo clippy -p rowmatch-py -- -D warnings
+      - run: maturin build --release --out dist
+      - run: pip install --no-index --find-links dist rowmatch
+      - run: pytest
+
+  sdist:
+    name: Source distribution
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install "maturin>=1.9.4,<2" pytest
+      - run: maturin sdist --out dist
+      - run: pip install dist/*.tar.gz
+      - run: pytest

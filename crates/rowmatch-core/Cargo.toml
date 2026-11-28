@@ -1,0 +1,22 @@
+[package]
+name = "rowmatch-core"
+description = "Entity resolution engine: find the rows that describe the same real-world thing"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+readme = "../../README.md"
+keywords = ["entity-resolution", "record-linkage", "deduplication", "fuzzy-matching"]
+categories = ["algorithms", "text-processing"]
+
+[dependencies]
+deunicode.workspace = true
+rayon.workspace = true
+rustc-hash.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
