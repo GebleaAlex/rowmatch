@@ -194,16 +194,16 @@ pub fn generate(options: &SynthOptions) -> Synth {
         let mut name = format!("{} {}", rng.pick(FIRST), rng.pick(SECOND));
         if rng.chance(0.9) {
             name.push(' ');
-            name.push_str(rng.pick(THIRD));
+            name.push_str(rng.pick::<&str>(THIRD));
         }
         if rng.chance(0.3) {
             name.push(' ');
-            name.push_str(rng.pick(FOURTH));
+            name.push_str(rng.pick::<&str>(FOURTH));
         }
         let entity = Entity {
             name,
-            form: rng.pick(FORMS),
-            city: rng.pick(CITIES),
+            form: rng.pick::<&str>(FORMS),
+            city: rng.pick::<&str>(CITIES),
             // Unique by construction: the entity number is part of the id.
             tax_id: format!("{}{:05}", 1 + rng.below(9), id),
         };
