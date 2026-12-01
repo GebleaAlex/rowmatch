@@ -33,8 +33,9 @@ $ rowmatch dedupe companies.csv -f name:jaro_winkler:company -f city:exact -f ta
 done in 0.12 s
 ```
 
-> **Status: early.** Version 0.1 deduplicates one table. It is not on PyPI or crates.io yet, so for
-> now it is [built from source](#building-from-source). The [measured results](#measured-results)
+> **Status: early.** Version 0.1 deduplicates one table. The Python package is on PyPI:
+> `pip install rowmatch`. The command line is not on crates.io yet, so for now it is
+> [built from source](#building-from-source). The [measured results](#measured-results)
 > and the [limits](#limits) say plainly what it does well and what is missing.
 
 ## Every decision can be explained
@@ -298,7 +299,7 @@ name it differently). Files must be UTF-8.
 2. Fewer wrong matches pair for pair, where the benchmark shows Splink ahead.
 3. Benchmarks on company, product and bibliographic data, and a sweep of the threshold instead of
    one value.
-4. Wheels on PyPI for Linux, macOS and Windows.
+4. The command line and the engine on crates.io.
 5. Less memory per candidate pair, Arrow input, and linking two tables.
 
 ## Building from source

@@ -1,7 +1,7 @@
 name: Release
 
 # A tag such as v0.1.0 builds the wheels and the source distribution, publishes them to PyPI,
-# publishes the crates and opens a GitHub release. Run by hand, it only builds, which is the way
+# publishes the crates (when that is switched on, see below) and opens a GitHub release. Run by hand, it only builds, which is the way
 # to check that every platform still compiles before tagging.
 on:
   push:
@@ -70,9 +70,11 @@ jobs:
           merge-multiple: true
       - uses: pypa/gh-action-pypi-publish@release/v1
 
+  # Runs once the repository has a crates.io token (the secret CARGO_REGISTRY_TOKEN) and the
+  # variable PUBLISH_CRATES set to true; until then a release goes to PyPI only.
   crates:
     name: Publish to crates.io
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') && vars.PUBLISH_CRATES == 'true'
     needs: [wheels, sdist]
     runs-on: ubuntu-latest
     steps:
